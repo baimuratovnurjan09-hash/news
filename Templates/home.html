@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block ati %}
+HOME
+{% endblock %}
+
+{% block content %}
+<!-- <div class="news-section">
+  <h2 class="news-title">Новости</h2>
+
+  <div class="news-list">
+    {% for i in raxim %}
+    <div class="news-card">
+      {% for img in i.photo.all  %}
+      <a href="{% url 'detail' i.id %}"><img src="{{img.news_image.url}}" alt="news"></a>
+      {% endfor %}
+      <div class="news-content">
+        
+        <h3 class="news-header">
+          <a href="{% url 'detail' i.id %}">{{i.title}}</a>
+        </h3>
+        <p class="news-text">{{i.category}}</p>
+        <span class="news-meta">{{i.time}}</span>
+      </div>
+    </div>
+     {% endfor %} 
+
+  </div>
+</div> -->
+<div class="news-section">
+  <h2 class="news-title">Новости дня</h2>
+
+  <div class="carousel-container">
+    <button class="carousel-btn prev-btn" onclick="slideCarousel(-1)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <div class="carousel-wrapper">
+      <div class="news-list" id="newsCarousel">
+        {% for i in raxim reversed %}
+        <div class="news-card">
+          {% for img in i.photo.all %}
+          <a href="{% url 'detail' i.id %}">
+            <img src="{{img.news_image.url}}" alt="{{i.title}}" class="news-image">
+          </a>
+          {% endfor %}
+          <div class="news-content">
+            <h3 class="news-header">
+              <a href="{% url 'detail' i.id %}">{{i.title}}</a>
+            </h3>
+            <p class="news-text">{{i.category}}</p>
+            <span class="news-meta">{{i.time}}</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <button class="carousel-btn next-btn" onclick="slideCarousel(1)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <div class="carousel-dots" id="carouselDots"></div>
+</div>
+
+
+
+
+
+
+{% endblock %}

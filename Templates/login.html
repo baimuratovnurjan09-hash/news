@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в аккаунт</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Войти в аккаунт</h1>
+        <p class="subtitle">Введите ваши данные для входа</p>
+        
+        <!-- Показываем сообщения об ошибках -->
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <form id="loginForm" method="POST" action="{% url 'log_in' %}">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="username">Имя пользователя</label>
+                <div class="input-wrapper">
+                    <input type="text" id="username" name="username" placeholder="admin8" required>
+                    <span class="icon">👤</span>
+                </div>
+                <div class="error-message" id="usernameError">Введите имя пользователя</div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" name="password" placeholder="••••••••••••" required>
+                    <span class="icon" id="togglePassword">👁️</span>
+                </div>
+                <div class="error-message" id="passwordError">Введите пароль</div>
+            </div>
+
+            <div class="remember-forgot">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="remember" name="remember">
+                    <span class="checkmark">Запомнить меня</span>
+                </label>
+                <a href="#" class="forgot-link">Забыли пароль?</a>
+            </div>
+
+            <button type="submit" class="submit-btn">Войти</button>
+        </form>
+
+        <div class="register-link">
+            Нет аккаунта? <a href="{% url 'regis' %}">Зарегистрироваться</a>
+        </div>
+    </div>
+
+    <script src="{% static 'js/login.js' %}"></script>
+</body>
+</html>

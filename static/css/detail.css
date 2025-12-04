@@ -1,0 +1,323 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a1a1a;
+    color: #ffffff;
+}
+
+header {
+    background-color: #2b2b2b;
+    padding: 15px 0;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #cccccc;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #ffffff;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.auth-buttons button {
+    padding: 8px 20px;
+    border: none;
+    background-color: transparent;
+    color: #ffffff;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.logout-btn {
+    background-color: #c41e3a !important;
+}
+
+.logout-btn:hover {
+    background-color: #a01830 !important;
+}
+
+.article-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.article-image {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.article-title {
+    font-size: 36px;
+    font-weight: bold;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.article-meta {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+.category {
+    background-color: #3a3a3a;
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.date-time {
+    color: #999999;
+    font-size: 14px;
+}
+
+.article-content {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #e0e0e0;
+}
+
+.article-content p {
+    margin-bottom: 20px;
+}
+
+.article-content p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 15px;
+        font-size: 14px;
+    }
+
+    .article-title {
+        font-size: 28px;
+    }
+
+    .article-image {
+        height: 300px;
+    }
+
+    .article-content {
+        font-size: 16px;
+    }
+}
+
+/* СБРОС всех темных стилей для комментариев */
+.comment-section,
+.comment-section * {
+    color: inherit;
+    background: inherit;
+}
+
+.comment-card,
+.comment-card * {
+    color: #1f2937 !important;
+}
+
+/* Секция комментариев - принудительный белый фон */
+.comment-section {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #ffffff !important;
+    border-radius: 16px;
+}
+
+.comment-section h3 {
+    color: #1f2937 !important;
+    font-size: 24px;
+    margin-bottom: 24px;
+}
+
+/* Список комментариев */
+#comments-list {
+    margin-bottom: 30px;
+}
+
+/* Карточка комментария - УСИЛЕННЫЕ стили */
+.comment-card {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+}
+
+/* Мета-информация */
+.comment-meta {
+    display: flex !important;
+    align-items: center !important;
+    margin-bottom: 12px;
+}
+
+/* Аватар */
+.avatar {
+    width: 36px !important;
+    height: 36px !important;
+    background: #3b82f6 !important;
+    border-radius: 50% !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    color: #ffffff !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0;
+}
+
+/* Имя автора - ПРИНУДИТЕЛЬНО */
+.comment-author {
+    margin-left: 12px;
+    font-weight: 600 !important;
+    font-size: 15px !important;
+    color: #1f2937 !important;
+}
+
+/* Время */
+.comment-time {
+    margin-left: auto;
+    font-size: 13px !important;
+    color: #6b7280 !important;
+}
+
+/* Текст комментария - ПРИНУДИТЕЛЬНО темный на белом */
+.comment-body {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    color: #1f2937 !important;
+    background: transparent !important;
+    word-wrap: break-word;
+    padding: 8px 0;
+}
+
+/* Форма комментария */
+.comment-form {
+    background: #ffffff !important;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid #e5e7eb;
+}
+
+.comment-form textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px !important;
+    font-family: inherit;
+    resize: vertical;
+    margin-bottom: 12px;
+    background: #ffffff !important;
+    color: #1f2937 !important;
+}
+
+.comment-form textarea::placeholder {
+    color: #9ca3af !important;
+}
+
+.comment-form textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.comment-form button {
+    background: #3b82f6 !important;
+    color: #ffffff !important;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.comment-form button:hover {
+    background: #2563eb !important;
+}
+
+.comment-form button:disabled {
+    background: #9ca3af !important;
+    cursor: not-allowed;
+}
+
+/* Сообщения */
+.form-note {
+    margin-top: 12px;
+    font-size: 14px !important;
+    color: #6b7280 !important;
+}
+
+.form-note.error {
+    color: #dc2626 !important;
+}
+
+.form-note a {
+    color: #3b82f6 !important;
+    text-decoration: underline;
+}
+
+#no-comments {
+    text-align: center;
+    padding: 40px;
+    color: #9ca3af !important;
+    font-style: italic;
+    background: #f9fafb !important;
+    border-radius: 8px;
+}

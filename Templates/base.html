@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/detail.css' %}">
+    
+    
+
+</head>
+<body>
+  <header class="main-header">
+    <div class="header-container">
+  
+      <div class="logo"><a href="{% url 'homepage' %}">MyNews</a></div>
+  
+      <nav class="nav-categories">
+        <a href="#">Политика</a>
+        <a href="#">Общество</a>
+        <a href="#">Экономика</a>
+        <a href="#">Спорт</a>
+        <a href="#">Происшествия</a>
+      </nav>
+  
+      <div class="auth-buttons">
+        {% if user.is_authenticated %}
+            <a href="#" class="btn">{{ user.username }}</a>
+            <a href="{% url 'logout' %}" class="btn">Logout</a>
+        {% else %}
+            <a href="{% url 'regis' %}" class="btn">Registration</a>
+        {% endif %}
+      </div>
+    
+
+      
+  
+    </div>
+  </header>
+  {% block content %}
+
+  {% endblock %}
+  <footer class="main-footer">
+    <p>© 2025 MyNews — Все права защищены.</p>
+  </footer>
+  
+    <script src="{% static 'js/home.js' %}"></script>
+        
+</body>
+</html>
